@@ -54,7 +54,7 @@ button.active {
   color: #ffffff; /* ярко-белый текст на активной кнопке */
 }
 
-.list-note {
+.list-text {
   display: none; /* по умолчанию скрыто, пока не открыт какой-нибудь список */
   margin-top: 24px; /* отступ сверху от кнопок */
   margin-bottom: 10px; /* небольшой отступ до самого списка */
@@ -62,7 +62,7 @@ button.active {
   color: #9aa0a6; /* приглушённый цвет, чтобы уточнение не спорило со списком */
 }
 
-.list-note.visible {
+.list-text.visible {
   display: block; /* показываем уточнение, когда JS добавляет класс .visible */
 }
 

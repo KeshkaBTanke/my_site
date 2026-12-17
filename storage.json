@@ -81,7 +81,6 @@
     "Yandere Simulator",
     "YOU and ME and HER: A Love Story",
     "Zenless Zone Zero (ZZZ)",
-    "Амнезия (все части)",
     "Battlefield 1",
     "Карнавал Иллюзий",
     "Call of Duty 2, MW (все части), Black Ops 1",
@@ -116,10 +115,6 @@
     "Deep Rock Galactic: Survivor",
     "Overchess"
   ],
-  "anime": [
-    "пусто"
-  ],
-  "movies": [
-    "пусто"
-  ]
+  "anime": [],
+  "movies": []
 }

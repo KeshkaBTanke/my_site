@@ -3,10 +3,13 @@ const button_anime = document.getElementById('anime');
 const button_movies = document.getElementById('movies');
 const list = document.getElementById('list');
 const note = document.getElementById('list-note');
+const quantity = document.getElementById('list-quantity');
 const allButtons = [button_games, button_anime, button_movies]
 let storage = {}; // создали пустой объект, куда запишем данные из БД для отображения
 //const - константа, не меняется
 //let - изменяемая переменная
+let titles = {games:"Игры", anime:"Аниме", movies:"Фильмы/Сериалы"};
+
 
 //блок для помещения данных из БД в список для отображения
 fetch('storage.json') // обращаемся к БД
@@ -15,15 +18,25 @@ fetch('storage.json') // обращаемся к БД
         storage = data //присваиваем к storage данные из БД (data) для их отображения
     });
 
-function renderCategory(category) {
+function renderCategory(category) { //рисует список на странице для выбранной категории (игры, аниме, фильмы). Название category условное - можно хоть XYZ
     note.classList.add('visible'); // показываем уточнение, что список может быть неполным
+    quantity.classList.add('visible');
     list.innerHTML = '';
     const items = storage[category]; // достаём нужный массив по ключу из category
-    for (let i = 0; i < items.length; i++) { // перебираем все элементы массива games по очереди (от 0 до конца)
-        const li = document.createElement('li'); // создаём новый элемент списка <li> в памяти
-        li.textContent = items[i]; // кладём внутрь <li> название игры с индексом i
-        list.appendChild(li); // добавляем готовый <li> внутрь <ul id="list"> на странице
+    items.sort();
+    if (items.length === 0) {
+        const li = document.createElement('li');
+        li.textContent = 'Пока ничего нет';
+        list.appendChild(li);
+    } else {
+        for (let i = 0; i < items.length; i++) {
+            const li = document.createElement('li');
+            li.textContent = items[i];
+            list.appendChild(li);
+        }
     }
+quantity.textContent = 'Количество наименований - ' + items.length;
+
 }
 function setActiveButton(activeBtn) {
     for (let i = 0; i < allButtons.length; i++) {

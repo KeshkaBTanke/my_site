@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1 class="title-center">Мой список</h1>
+  <h1 id="page-title" class="title-center">Мой список</h1>
 
   <div class="button-center">
     <button id="games" data-category="games">Игры</button>
@@ -14,7 +14,8 @@
     <button id="movies" data-category="movies">Фильмы / Сериалы</button>
   </div>
 
-  <p id="list-note" class="list-note title-center">Список может быть неполным.</p>
+  <p id="list-note" class="list-text title-center">Список может быть неполным.</p>
+  <p id="list-quantity" class="list-text title-center">Количество наименований - </p>
   <ul id="list"></ul>
   
   <script src="script.js"></script>
